@@ -130,13 +130,13 @@ h2{font-size:clamp(1.6rem,6vw,2.4rem);margin-bottom:1rem}
   <button class="sun" aria-label="Tap the sun"></button><div class="sea"></div><div class="beach" aria-hidden="true"><i></i><i></i><i></i></div><div class="palm">🌴</div>
 </section>
 
-<section class="scene table" data-things="🍣|Sushi first. Always.;🍗|Wings for you, extra napkins from me.;🍵|One matcha, two straws?;🧋|Boba run? Say yes.;🍩|The last donut is yours.;🥭|Mango sorbet for my summer girl.;🍇|One grape for you, one for me.;🍉|Watermelon on a warm July day, with you.">
+<section class="scene table" data-things="🍣|Sushi first. Always.;🍗|Wings, yummy.;🍵|Our favorite matcha!;🧋|Boba run? Say yes.;🍩|The last donut is yours.;🥭|Mango sorbet for my summer girl.;🍇|One grape for you, one for me.;🍉|Watermelon on a warm July day, with you.">
   <h2>Table for two</h2>
   <p class="fi">Pöytä kahdelle</p>
   <p>You pick the food. I'll just sit there, looking at you.</p>
 </section>
 
-<section class="scene pond" data-things="🦢|We are swans. Forever.;🦌|Soft eyes. Yours are softer.;🦭|A seal of approval: you're the cutest.;🐠|A betta, but you're my favourite pretty thing.;🪷|Lotus, orchid, lily: a bouquet I owe you.;♛︎|Checkmate. I submit to you, my queen.">
+<section class="scene pond" data-things="🦢|We are swans. Forever.;🦌|Soft eyes. Yours are softer. Peuransilmäni.;🦭|A seal of approval: you're the cutest.;🐠|Betta is your favorite, and you're my favourite.;🪷|Lotus, orchid, lily: a bouquet I owe you.;♛︎|Checkmate. I submit to you, my queen.">
   <h2>Under the cherry blossoms</h2>
   <p class="fi">Kirsikankukkien alla</p>
   <p>Sakura above, still water below, and nowhere we need to be.</p>
@@ -147,7 +147,7 @@ h2{font-size:clamp(1.6rem,6vw,2.4rem);margin-bottom:1rem}
   <div class="fog"></div><div class="flash"></div>
   <h2>Foggy nights, bright cities</h2>
   <p class="fi">Sumuiset yöt, kirkkaat kaupungit</p>
-  <p>Tokyo, New York, Shenzhen, Chongqing. I'd get lost in any of them, as long as it's with you.</p>
+  <p>Tokyo, New York, Bali, Norway. I'd get lost in any of them, as long as it's with you.</p>
   <p>Lana on one earbud, TV Girl on the other. You keep both, I’ll keep you. I’ll hold you close, I’ll kiss you slowly, for the rest of my life.</p>
   <div class="window"></div>
 </section>
@@ -155,10 +155,10 @@ h2{font-size:clamp(1.6rem,6vw,2.4rem);margin-bottom:1rem}
 <section class="scene court">
   <h2>Case file: my missing heart</h2>
   <p class="fi">Tapaus: kadonnut sydämeni</p>
-  <p class="note">Suspect: a very pretty lawyer.
-Evidence: one smile, pretty green eyes, a golden waterfall (your hair), the voice of a nightingale, achiever kid.
-Verdict: you stole my heart, mind and soul. You became my everything and I became you.
-Sentence: life, with me.</p>
+  <p class="note"><b>Suspect:</b> a very pretty lawyer.
+<b>Evidence:</b> mesmerizing smile, beautiful green eyes, stunning golden waterfall (your hair), the voice of a nightingale, the 'achiever' kid.
+<b>Verdict:</b> you stole my heart, mind and soul. You became my everything and I became you.
+<b>Sentence:</b> life, with me.</p>
 </section>
 
 <section class="scene shine" data-things="💎|A pear-shaped sparkle, noted.;💍|Gold suits you, but I’ll give you a diamond ring.;🔮|Rose quartz, for a soft heart.;🧥|Cream jacket weather. Come here.;👛|I'll hold your bag. I'm trained.;🎀|Coquette princess spotted.">
@@ -171,10 +171,7 @@ Sentence: life, with me.</p>
   <h2>One year, and I’m still yours</h2>
   <p class="fi">Vuosi, ja olen yhä sinun</p>
   <!-- ===== Paste your poems below. Copy the whole line-block for each one ===== -->
-  <p class="note">Summer is your season,
-but you are mine.
-In every city, every fog,
-I would choose you every time.
+  <p class="note">Summer is your season, and winter is mine. Through every ray of sun, every fog, and every season, I would choose you every time.
 Happy first anniversary.</p>
   <!-- ===== End of poems ===== -->
   <p class="fi" style="font-size:2rem;margin-top:1.5rem">Minä rakastan sinua<br>I love you</p>
@@ -226,7 +223,7 @@ drift(s[6], "", "bubble", 14);
 
 const pop = document.createElement("div");
 pop.className = "pop";
-pop.innerHTML = '<div class="card" role="dialog" aria-live="polite"><div class="stage"></div><p></p><small>Tap anywhere to close</small></div>';
+pop.innerHTML = '<div class="card" role="dialog" aria-live="polite"><div class="stage"></div><p></p></div>';
 document.body.appendChild(pop);
 pop.onclick = () => pop.classList.remove("on");
 document.addEventListener("keydown", e => { if (e.key === "Escape") pop.classList.remove("on"); });
