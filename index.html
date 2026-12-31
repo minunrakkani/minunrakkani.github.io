@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>For you, rakas</title>
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@700&family=Zen+Maru+Gothic:wght@400;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font:400 1.1rem/1.8 "Zen Maru Gothic",sans-serif;color:#4a1530;background:#fff3e6;overflow-x:hidden;text-align:center}
+h1,h2{font-family:"Shippori Mincho",serif;line-height:1.3}
+h1{font-size:clamp(2.6rem,10vw,5rem)}
+h2{font-size:clamp(1.6rem,6vw,2.4rem);margin-bottom:1rem}
+.scene{position:relative;min-height:100vh;overflow:hidden;display:flex;flex-direction:column;align-items:center;padding:14vh 1.5rem 40vh}
+.scene>h1,.scene>h2,.scene>p,.note{position:relative;z-index:2;max-width:32rem}
+.island{background:linear-gradient(#ff6f9f,#ff9a4d 65%,#ffd9a8);color:#fff}
+.table{background:#ffd9c2}
+.pond{background:linear-gradient(#fff3e6 40%,#ffc2d4)}
+.city{background:linear-gradient(#0e0828,#3b1760 70%,#d7266d);color:#fff3e6}
+.court{background:#d7263d;color:#fff3e6}
+.shine{background:linear-gradient(#ffe3ec,#fff3e6)}
+.sun{position:absolute;bottom:14%;width:200px;height:200px;border-radius:50%;background:radial-gradient(#fff2b0,#ff9a4d 60%,#d7263d);box-shadow:0 0 70px #ffcf70}
+.sea{position:absolute;bottom:0;left:0;right:0;height:20%;background:repeating-radial-gradient(ellipse at 50% 0,#d7263d 0 12px,#e8486a 13px 24px);animation:sea 4s ease-in-out infinite alternate}
+@keyframes sea{to{transform:translateY(8px)}}
+.palm{position:absolute;bottom:12%;left:3%;font-size:8rem;transform-origin:bottom;animation:sway 4s ease-in-out infinite alternate}
+@keyframes sway{from{transform:rotate(-6deg)}to{transform:rotate(7deg)}}
+.things{position:absolute;left:0;right:0;bottom:17vh;display:flex;justify-content:center;flex-wrap:wrap;gap:1rem;padding:0 1rem;z-index:3}
+.things button{font-size:3rem;background:none;border:0;cursor:pointer;animation:bob 3s ease-in-out infinite alternate}
+.things button:nth-child(even){animation-delay:-1.5s}
+@keyframes bob{to{transform:translateY(-16px) rotate(8deg)}}
+.say{position:absolute;bottom:8vh;left:1rem;right:1rem;z-index:3;font-weight:700;min-height:2em}
+.drift{position:absolute;bottom:-60px;pointer-events:none;animation:rise linear infinite}
+.bubble{width:26px;height:26px;border-radius:50%;border:1px solid #fff;background:radial-gradient(circle at 30% 30%,#fff,#ffffff22 60%)}
+@keyframes rise{to{transform:translate(40px,-120vh)}}
+.fog{position:absolute;inset:40% -50% 0;background:radial-gradient(ellipse,#ffffff33,transparent 65%);animation:fog 14s ease-in-out infinite alternate}
+@keyframes fog{to{transform:translateX(25%)}}
+.flash{position:absolute;inset:0;background:#fff;opacity:0;animation:flash 9s infinite;pointer-events:none}
+@keyframes flash{0%,92%,96%,100%{opacity:0}94%{opacity:.35}}
+.note{background:#fff;color:#4a1530;padding:1.8rem 1.5rem;border-top:8px solid #ff9a4d;box-shadow:8px 8px 0 #ffc2d4;margin-top:1.5rem;white-space:pre-line}
+.dog{position:fixed;bottom:4px;width:130px;z-index:5;pointer-events:none;animation:walk 16s linear infinite}
+@keyframes walk{from{left:-140px}to{left:100%}}
+.leg{animation:step .45s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:top}
+.leg:nth-of-type(even){animation-direction:alternate-reverse}
+@keyframes step{from{transform:rotate(18deg)}to{transform:rotate(-18deg)}}
+.love{position:relative;z-index:3;margin-top:1.5rem;font:700 1.1rem "Zen Maru Gothic",sans-serif;background:#ff6f9f;color:#fff;border:0;border-radius:99px;padding:.8rem 2rem;cursor:pointer}
+.pop{position:fixed;inset:0;z-index:10;display:none;place-items:center;padding:1.5rem;background:#2a0a2ecc;cursor:pointer}
+.pop.on{display:grid}
+.card{width:min(22rem,100%);background:#fff3e6;color:#4a1530;border-radius:28px;padding:1.5rem;box-shadow:0 0 0 6px #ff6f9f}
+.stage{height:170px;position:relative;display:grid;place-items:center;overflow:hidden}
+.big{font-size:6rem;animation:1.6s ease-in-out infinite alternate}
+.extra{position:absolute;font-size:2.2rem;animation:float 2s ease-in-out infinite alternate}
+.hop{animation-name:hop}@keyframes hop{from{transform:translateY(20px) scale(.9)}to{transform:translateY(-20px) scale(1.15)}}
+.swim{animation-name:swim}@keyframes swim{from{transform:translateX(-70px) rotate(-8deg)}to{transform:translateX(70px) rotate(8deg)}}
+.wiggle{animation-name:wiggle}@keyframes wiggle{from{transform:rotate(-20deg)}to{transform:rotate(20deg)}}
+.glow{animation-name:glow}@keyframes glow{to{transform:scale(1.25);filter:drop-shadow(0 0 20px #ff6f9f) brightness(1.3)}}
+.bite{animation-name:bite}@keyframes bite{from{transform:scale(1.2)}to{transform:scale(.4) rotate(40deg)}}
+.spin{animation-name:spin}@keyframes spin{to{transform:rotate(360deg) scale(1.15)}}
+@keyframes float{to{transform:translateY(-22px) scale(1.2)}}
+.sun{border:0;cursor:pointer;z-index:1;animation:pulse 2s ease-in-out infinite alternate;transition:opacity 3s,filter 3s,box-shadow 3s}
+@keyframes pulse{to{box-shadow:0 0 120px 25px #ffcf70}}
+.hero{transition:color .5s}
+.hero::before{content:"";position:absolute;inset:0;background:linear-gradient(#8f6fae,#e98aa6 50%,#f7ab8c 75%,#ffd3ae);opacity:0;transition:opacity 3s}
+.hero.on::before{opacity:1}
+.hero.on .sun{opacity:.25;filter:blur(8px) saturate(.6);box-shadow:0 0 90px 40px #ffd3ae;animation:none}
+.wish{display:none;font:700 1.8rem/1.5 "Shippori Mincho",serif;margin-top:1.5rem;animation:appear 2s}
+.hero.on .wish{display:block}
+@keyframes appear{from{opacity:0;transform:scale(.5)}}
+.burst{position:absolute;z-index:3;font-size:1.6rem;pointer-events:none;animation:burst 1.8s ease-out forwards}
+@keyframes burst{to{transform:translate(var(--x),var(--y)) scale(1.6);opacity:0}}
+.fi{font:700 1.5rem/1.4 "Shippori Mincho",serif;margin:-.4rem 0 .8rem}
+.couple{position:relative;z-index:2;width:min(240px,70vw);margin-top:1rem;flex:none;overflow:visible}
+.couple .l,.couple .r{animation:lean 2.4s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:bottom}
+.couple .r{animation-name:leanr}
+@keyframes lean{to{transform:rotate(3deg)}}@keyframes leanr{to{transform:rotate(-3deg)}}
+.couple .h{fill:#ff3d6e;animation:up 2.4s ease-in infinite}
+@keyframes up{from{opacity:1}to{opacity:0;transform:translateY(-30px)}}
+.couple{margin-top:2rem}
+.beach{position:absolute;left:0;right:0;bottom:0;height:30%;z-index:1;opacity:0;transition:opacity 3s;overflow:hidden;background:linear-gradient(#5d7fa8,#4fb3bf 45%,#a8e0d6 66%,#f3d3a2 67%,#e8bd85)}
+.beach::before{content:"";position:absolute;top:0;bottom:33%;left:50%;width:110px;margin-left:-55px;background:repeating-linear-gradient(#ffd9a8aa 0 3px,transparent 3px 11px);filter:blur(1px);animation:shimmer 3s ease-in-out infinite alternate}
+@keyframes shimmer{to{transform:scaleX(1.6);opacity:.5}}
+.beach i{position:absolute;left:-10%;width:120%;height:18px;border-top:4px solid #ffffffcc;border-radius:50%;animation:wave 4s ease-in-out infinite}
+.beach i:nth-child(1){top:14%;opacity:.4}.beach i:nth-child(2){top:36%;opacity:.7;animation-delay:-1.3s}.beach i:nth-child(3){top:63%;animation-delay:-2.6s}
+@keyframes wave{50%{transform:translate(4%,9px)}}
+.hero.on .beach{opacity:1}
+.hero .palm{z-index:2}
+.scene.city{padding-bottom:18vh}
+.window{position:relative;z-index:2;width:min(34rem,100%);height:380px;flex:none;margin-top:1.5rem;border:10px solid #120a24;border-radius:120px 120px 8px 8px;overflow:hidden;background:linear-gradient(#1b1147,#5a2a6e 60%,#c4487a)}
+.window svg.view{position:absolute;left:0;bottom:44px;width:100%;height:65%}
+.window::before{content:"";position:absolute;inset:0;z-index:1;background:repeating-linear-gradient(90deg,transparent 0 32%,#120a24 32% 33.3%)}
+.window::after{content:"";position:absolute;left:0;right:0;bottom:0;height:44px;background:#2a1738;border-top:6px solid #120a24}
+.window .couple{position:absolute;z-index:2;bottom:14px;left:50%;width:210px;margin:0 0 0 -105px}
+.cars{stroke-dasharray:3 14;animation:cars 2s linear infinite}
+@keyframes cars{to{stroke-dashoffset:-34}}
+.lit{animation:twinkle 3s ease-in-out infinite alternate}
+@keyframes twinkle{to{opacity:.25}}
+.sea,.beach,.palm{pointer-events:none}
+.hero .sun{bottom:21%}
+.scene.hero{height:100vh;min-height:640px;padding-top:7vh;padding-bottom:0}
+.hero .wish{font-size:1.3rem;margin-top:1rem}
+.hero h1+.fi{margin-top:0}
+.hero .palm{bottom:5%}
+.hero .sun{background:radial-gradient(#ffd9b0,#f4a483 60%,#d9728a);box-shadow:0 0 35px #ffcfa066;animation:none}
+.hero.on .sun{box-shadow:0 0 60px 20px #ffd3ae55}
+.beach::before{width:220px;margin-left:-110px;background:radial-gradient(ellipse at top,#ffd9b077,transparent 70%);filter:none;animation:none}
+.beach i,.beach i:nth-child(n){left:-160px;right:0;width:auto;border:0;border-radius:0;height:18px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='18'%3E%3Cpath d='M0 9Q40 3 80 9T160 9' fill='none' stroke='white' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E") repeat-x;animation:roll 7s linear infinite}
+.beach i:nth-child(2){animation-duration:10s}
+@keyframes roll{to{transform:translateX(160px)}}
+.japan{position:relative;z-index:1;width:min(34rem,100%);flex:none;margin-top:1rem}
+.pond .couple{margin-top:-60px}
+.stage .couple{width:100%;height:170px;margin:0}
+.prop{animation:act 1.8s ease-in-out infinite alternate}
+@keyframes act{0%,15%{transform:translate(0,0)}80%,100%{transform:translate(var(--dx),var(--dy))}}
+.song{position:fixed;top:10px;right:10px;z-index:8;border:0;border-radius:99px;padding:.5rem 1rem;background:#fff3e6;color:#d7263d;font:700 .9rem "Zen Maru Gothic",sans-serif;cursor:pointer;box-shadow:0 2px 10px #0004}
+.player{position:fixed;top:56px;right:10px;z-index:8}.player iframe{border:0;border-radius:12px;display:block}
+.coat{animation:coat 2s ease-in-out infinite alternate}
+@keyframes coat{0%,10%{transform:translate(138px,92px) scale(.35)}85%,100%{transform:translate(62px,84px) scale(1.05)}}
+.things button{color:#d4a017}
+.prop{fill:#d4a017}
+.song{width:40px;height:40px;padding:0;opacity:.9}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}.drift,.flash{display:none}.dog{left:8px}}
+</style>
+</head>
+<body>
+
+<section class="scene island hero">
+  <h1>Hei, rakas</h1>
+  <p class="fi">Hi, my love</p>
+  <p>Yksi vuosi meitä. One year of us.<br>Kosketa aurinkoa. Tap the sun.</p>
+  <p class="wish" aria-live="polite">Hyvää vuosipäivää, rakkaani 💗<br>Happy 1st anniversary, my love<br>Now scroll, I built you a little world.</p>
+  <button class="sun" aria-label="Tap the sun"></button><div class="sea"></div><div class="beach" aria-hidden="true"><i></i><i></i><i></i></div><div class="palm">🌴</div>
+</section>
+
+<section class="scene table" data-things="🍣|Sushi first. Always.;🍗|Wings for you, extra napkins from me.;🍵|One matcha, two straws?;🧋|Boba run? Say yes.;🍩|The last donut is yours.;🥭|Mango sorbet for my summer girl.;🍇|One grape for you, one for me.;🍉|Watermelon on a warm July day, with you.">
+  <h2>Table for two</h2>
+  <p class="fi">Pöytä kahdelle</p>
+  <p>You pick the food. I'll just sit there, looking at you.</p>
+</section>
+
+<section class="scene pond" data-things="🦢|We are swans. Forever.;🦌|Soft eyes. Yours are softer.;🦭|A seal of approval: you're the cutest.;🐠|A betta, but you're my favourite pretty thing.;🪷|Lotus, orchid, lily: a bouquet I owe you.;♛︎|Checkmate. I submit to you, my queen.">
+  <h2>Under the cherry blossoms</h2>
+  <p class="fi">Kirsikankukkien alla</p>
+  <p>Sakura above, still water below, and nowhere we need to be.</p>
+  <svg class="japan" viewBox="0 0 400 200" aria-hidden="true"><path d="M70 190L200 60L330 190Z" fill="#c9a0c4" opacity=".55"/><path d="M175 85L200 60L225 85L212 80L200 90L188 80Z" fill="#fff"/><rect x="51.8" y="165" width="46.400000000000006" height="25" fill="#d7263d"/><path d="M17 165Q46.0 161 51.8 147H98.2Q104.0 161 133 165Q75 158 17 165Z" fill="#7a1f3d"/><rect x="55.0" y="128" width="40.0" height="25" fill="#d7263d"/><path d="M25 128Q50.0 124 55.0 110H95.0Q100.0 124 125 128Q75 121 25 128Z" fill="#7a1f3d"/><rect x="58.2" y="91" width="33.6" height="25" fill="#d7263d"/><path d="M33 91Q54.0 87 58.2 73H91.8Q96.0 87 117 91Q75 84 33 91Z" fill="#7a1f3d"/><rect x="61.4" y="54" width="27.200000000000003" height="25" fill="#d7263d"/><path d="M41 54Q58.0 50 61.4 36H88.6Q92.0 50 109 54Q75 47 41 54Z" fill="#7a1f3d"/><path d="M75 36V8" stroke="#7a1f3d" stroke-width="4"/><rect x="278" y="132" width="94" height="58" fill="#fff3e6"/><path d="M292 140V190M310 140V190M340 140V190M358 140V190M278 162H372" stroke="#8a3b1f" stroke-width="3"/><path d="M257 135Q291.0 131 297.8 117H352.2Q359.0 131 393 135Q325 128 257 135Z" fill="#7a1f3d"/><ellipse cx="286" cy="148" rx="7" ry="10" fill="#ff6f4d"/><ellipse cx="364" cy="148" rx="7" ry="10" fill="#ff6f4d"/><path d="M125 190Q200 140 275 190" fill="none" stroke="#d7263d" stroke-width="10"/><rect y="188" width="400" height="12" rx="6" fill="#8fc6c9"/></svg>
+</section>
+
+<section class="scene city">
+  <div class="fog"></div><div class="flash"></div>
+  <h2>Foggy nights, bright cities</h2>
+  <p class="fi">Sumuiset yöt, kirkkaat kaupungit</p>
+  <p>Tokyo, New York, Shenzhen, Chongqing. I'd get lost in any of them, as long as it's with you.</p>
+  <p>Lana on one earbud, TV Girl on the other. You keep both, I’ll keep you. I’ll hold you close, I’ll kiss you slowly, for the rest of my life.</p>
+  <div class="window"></div>
+</section>
+
+<section class="scene court">
+  <h2>Case file: my missing heart</h2>
+  <p class="fi">Tapaus: kadonnut sydämeni</p>
+  <p class="note">Suspect: a very pretty lawyer.
+Evidence: one smile, pretty green eyes, a golden waterfall (your hair), the voice of a nightingale, achiever kid.
+Verdict: you stole my heart, mind and soul. You became my everything and I became you.
+Sentence: life, with me.</p>
+</section>
+
+<section class="scene shine" data-things="💎|A pear-shaped sparkle, noted.;💍|Gold suits you, but I’ll give you a diamond ring.;🔮|Rose quartz, for a soft heart.;🧥|Cream jacket weather. Come here.;👛|I'll hold your bag. I'm trained.;🎀|Coquette princess spotted.">
+  <h2>Pretty things for my pretty girl</h2>
+  <p class="fi">Kauniita asioita kauniille tytölleni</p>
+  <p>I notice what makes your eyes light up.</p>
+</section>
+
+<section class="scene island">
+  <h2>One year, and I’m still yours</h2>
+  <p class="fi">Vuosi, ja olen yhä sinun</p>
+  <!-- ===== Paste your poems below. Copy the whole line-block for each one ===== -->
+  <p class="note">Summer is your season,
+but you are mine.
+In every city, every fog,
+I would choose you every time.
+Happy first anniversary.</p>
+  <!-- ===== End of poems ===== -->
+  <p class="fi" style="font-size:2rem;margin-top:1.5rem">Minä rakastan sinua<br>I love you</p>
+  <button class="love" id="love">Send me a kiss</button>
+  <div class="sea"></div>
+</section>
+
+<svg class="dog" viewBox="0 0 200 100" role="img" aria-label="Tessu the dachshund walking">
+  <g fill="#8a3b1f">
+    <rect class="leg" x="45" y="65" width="12" height="30" rx="6"/><rect class="leg" x="62" y="65" width="12" height="30" rx="6"/>
+    <rect class="leg" x="120" y="65" width="12" height="30" rx="6"/><rect class="leg" x="137" y="65" width="12" height="30" rx="6"/>
+    <path d="M38 52Q15 45 12 25Q28 42 45 45Z"/><rect x="35" y="40" width="125" height="38" rx="19"/>
+    <circle cx="160" cy="35" r="23"/><rect x="160" y="30" width="37" height="18" rx="9"/>
+  </g>
+  <ellipse cx="150" cy="42" rx="10" ry="23" fill="#5a2312"/><circle cx="168" cy="29" r="3.5"/><circle cx="195" cy="37" r="5"/>
+  <rect x="135" y="52" width="24" height="7" rx="3" fill="#ff6f9f"/>
+</svg>
+
+<button class="song" id="song" aria-pressed="false" aria-label="Play or pause our song">♫</button>
+<audio id="music" loop preload="auto"><source src="music.opus" type="audio/ogg; codecs=opus"><source src="music.mp3" type="audio/mpeg"></audio>
+
+<script>
+// our song: keep music.opus and music.mp3 in the same folder as this page
+const music = document.getElementById("music"), songBtn = document.getElementById("song");
+const label = () => {
+  songBtn.textContent = music.paused ? "♫" : "❚❚";
+  songBtn.setAttribute("aria-pressed", !music.paused);
+};
+music.onplay = music.onpause = label;
+songBtn.onclick = () => music.paused ? music.play().catch(label) : music.pause();
+// the song also starts on her first tap on the opening page
+document.querySelector(".hero").addEventListener("click", () => music.play().catch(label), {once: true});
+function drift(box, text, cls, n) {
+  for (let i = 0; i < n; i++) {
+    const d = document.createElement("span");
+    d.className = "drift " + cls;
+    d.textContent = text;
+    d.style.left = Math.random() * 95 + "%";
+    d.style.animationDuration = 8 + Math.random() * 9 + "s";
+    d.style.animationDelay = -Math.random() * 15 + "s";
+    box.appendChild(d);
+  }
+}
+const s = document.querySelectorAll(".scene");
+drift(s[0], "", "bubble", 14);
+drift(s[2], "🌸", "", 14);
+drift(s[3], "🎹", "", 3);
+drift(s[6], "", "bubble", 14);
+
+const pop = document.createElement("div");
+pop.className = "pop";
+pop.innerHTML = '<div class="card" role="dialog" aria-live="polite"><div class="stage"></div><p></p><small>Tap anywhere to close</small></div>';
+document.body.appendChild(pop);
+pop.onclick = () => pop.classList.remove("on");
+document.addEventListener("keydown", e => { if (e.key === "Escape") pop.classList.remove("on"); });
+
+// what the two dolls do for each pick: [emoji, startX, startY, moveX, moveY]
+function scene2(icon) {
+  if ("🍣🍗🍵🧋🍩🥭🍇🍉".includes(icon)) {
+    const food = icon === "🥭" ? "🍨" : icon;
+    return [[food,62,92,0,-30],[food,138,92,0,-27]];
+  }
+  return {
+    "🦢":[["🦢",14,138,48,0],["🦢",186,138,-48,0],["💗",100,25,0,-20]], "🦌":[["🦌",186,128,-14,0],["🌿",100,96,66,4]],
+    "🦭":[["🦭",100,138,0,-18],["👏",100,30,0,-10]], "🐠":[["🐠",30,135,140,0],["🫧",100,120,0,-90]],
+    "🪷":[["🪷",138,92,-64,-6]], "♛︎":[["♛︎",100,125,-20,0],["👑",62,-14,0,28]],
+    "💎":[["💎",138,92,-64,-6]], "💍":[["💍",138,92,-50,2]], "🔮":[["🔮",100,100,0,-14],["✨",100,60,0,-20]],
+    "🧥":[], "👛":[["👛",62,100,70,0]], "🎀":[["🎀",100,0,-38,18]]
+  }[icon];
+}
+
+function show(icon, line) {
+  const stage = pop.querySelector(".stage");
+  stage.innerHTML = couple(icon === "🦢" ? "hug" : "hands");
+  const svg = stage.firstElementChild;
+  svg.querySelector(".h").remove();
+  scene2(icon).forEach(([e, x, y, dx, dy]) => svg.insertAdjacentHTML("beforeend",
+    `<text class="prop" x="${x}" y="${y}" font-size="22" text-anchor="middle" style="--dx:${dx}px;--dy:${dy}px">${e}</text>`));
+  if (icon === "🧥") svg.insertAdjacentHTML("beforeend", `<g class="coat"><path d="M-14-24L-26-16L-34 18L-24 21L-20 2V28H20V2L24 21L34 18L26-16L14-24Z" fill="#d9c3a0" stroke="#8a6f4d" stroke-width="1.5"/><path d="M0-12V28" stroke="#8a6f4d"/><path d="M-17-24q5-7 10-2q7-4 14 0q5-5 10 2q-6 12-17 14q-11-2-17-14Z" fill="#fffaf0" stroke="#c9b79a" stroke-width="2" stroke-dasharray="2 2"/></g>`);
+  pop.querySelector("p").textContent = line;
+  pop.classList.add("on");
+}
+
+document.querySelectorAll("[data-things]").forEach(scene => {
+  const row = document.createElement("div");
+  row.className = "things";
+  scene.dataset.things.split(";").forEach(item => {
+    const [icon, line] = item.split("|");
+    const b = document.createElement("button");
+    b.textContent = icon;
+    b.setAttribute("aria-label", line);
+    b.onclick = () => show(icon, line);
+    row.appendChild(b);
+  });
+  scene.append(row);
+});
+
+// Change these colours to match the two of you
+const HER = {hair:"#e8b85c", skin:"#ffdcc4", top:"#fff0d8"};
+const ME = {hair:"#2b1710", skin:"#efc7a0", top:"#14234f"};
+
+function person(c, x, her) {
+  return `<rect x="${x-15}" y="100" width="11" height="34" rx="5" fill="#4a6591"/><rect x="${x+4}" y="100" width="11" height="34" rx="5" fill="#4a6591"/>
+  ${her ? `<rect x="${x-27}" y="28" width="54" height="66" rx="26" fill="${c.hair}"/>` : ""}
+  <rect x="${x-21}" y="64" width="42" height="46" rx="16" fill="${c.top}" stroke="#4a1530" stroke-width="1.5"/>
+  <circle cx="${x}" cy="45" r="23" fill="${c.skin}"/>
+  <path d="M${x-24} 45Q${x-24} 18 ${x} 19Q${x+24} 18 ${x+24} 45Q${x+8} 25 ${x-24} 45Z" fill="${c.hair}"/>
+  <path d="M${x-13} 46q4-5 8 0M${x+5} 46q4-5 8 0" fill="none" stroke="#4a1530" stroke-width="2"/>
+  <path d="M${x-5} 55q5 5 10 0" fill="none" stroke="#4a1530" stroke-width="2" stroke-linecap="round"/>
+  ${her ? `<path d="M${x+6} 70l5 30h11l-6-31Z" fill="#ffc2d4" stroke="#e88aa6"/><rect x="${x-19}" y="63" width="38" height="11" rx="5.5" fill="#ffc2d4" stroke="#e88aa6"/>` : `<path d="M${x-11} 66L${x} 80L${x+11} 66M${x} 80V108" fill="none" stroke="#cfe0ff" stroke-width="2.5"/>`}
+  <circle cx="${x-15}" cy="54" r="4" fill="#ff6f9f" opacity=".5"/><circle cx="${x+15}" cy="54" r="4" fill="#ff6f9f" opacity=".5"/>`;
+}
+function couple(pose) {
+  const [a, b] = {hands:[62,138], hug:[82,118], kiss:[78,122]}[pose];
+  const arm = (d, c) => `<path d="${d}" fill="none" stroke="${c}" stroke-width="9" stroke-linecap="round"/>`;
+  const arms = pose === "hands"
+    ? arm(`M${a+16} 67L100 96`, HER.top) + arm(`M${b-15} 68L100 96`, ME.top)
+    : arm(`M${a} 68Q${b} 100 ${b+16} 80`, HER.top) + arm(`M${b} 76Q${a} 112 ${a-16} 86`, ME.top);
+  const label = {hands:"holding hands", hug:"hugging", kiss:"kissing"}[pose];
+  return `<svg class="couple" viewBox="0 0 200 140" role="img" aria-label="The two of us ${label}">
+  <g class="l"><g transform="translate(${a} 134) scale(1.15) translate(${-a} -134)">${person(HER, a, true)}</g></g><g class="r"><g transform="translate(${b} 134) scale(1.1) translate(${-b} -134)">${person(ME, b)}</g></g>${arms}
+  <text class="h" x="100" y="8" font-size="24" text-anchor="middle">♥</text></svg>`;
+}
+// city seen from high up
+let view = "";
+for (let i = 0; i < 16; i++) {
+  const x = i * 25, y = 60 + Math.random() * 110;
+  view += `<rect x="${x}" y="${y}" width="22" height="${240 - y}" fill="${i % 2 ? "#170d33" : "#22134a"}"/>`;
+  for (let wy = y + 8; wy < 215; wy += 13)
+    for (let wx = x + 4; wx < x + 18; wx += 8)
+      if (Math.random() < .5) view += `<rect class="${Math.random() < .2 ? "lit" : ""}" x="${wx}" y="${wy}" width="4" height="5" fill="${Math.random() < .8 ? "#ffd66b" : "#ff8fc0"}"/>`;
+}
+view += '<path class="cars" d="M0 225H400" stroke="#fff3c4" stroke-width="3"/><path class="cars" d="M0 233H400" stroke="#ff5a6e" stroke-width="3"/>';
+document.querySelector(".window").innerHTML = `<svg class="view" viewBox="0 0 400 240" preserveAspectRatio="none" aria-hidden="true">${view}</svg>`;
+
+const sc = document.querySelectorAll(".scene");
+["hands","hug","hands","kiss","hug","kiss"].forEach((pose, i) => {
+  const scene = sc[i + 1];
+  const view = scene.querySelector(".window");
+  if (view) return view.insertAdjacentHTML("beforeend", couple(pose));
+  const before = scene.querySelector(".love");
+  if (before) before.insertAdjacentHTML("beforebegin", couple(pose));
+  else {
+    const row = scene.querySelector(".things");
+    if (row) row.insertAdjacentHTML("beforebegin", couple(pose));
+    else scene.insertAdjacentHTML("beforeend", couple(pose));
+  }
+});
+
+const hero = document.querySelector(".hero");
+hero.onclick = () => {
+  hero.classList.add("on");
+  for (let i = 0; i < 60; i++) {
+    const b = document.createElement("span");
+    b.className = "burst";
+    b.textContent = ["💗","✨","🌸","🧡"][i % 4];
+    b.style.left = "50%";
+    b.style.top = "45%";
+    b.style.setProperty("--x", (Math.random() - .5) * 100 + "vw");
+    b.style.setProperty("--y", (Math.random() - .5) * 90 + "vh");
+    b.style.animationDelay = Math.random() * 1.2 + "s";
+    hero.appendChild(b);
+    setTimeout(() => b.remove(), 3500);
+  }
+};
+
+document.getElementById("love").onclick = () => drift(s[6], "💗", "", 20);
+</script>
+</body>
+</html>
